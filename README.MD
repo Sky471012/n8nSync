@@ -41,6 +41,19 @@ cd n8nSync/server
 uvicorn app:app --reload
 ```
 
+## Environment Configuration
+
+Copy the example environment files and provide your own credentials:
+
+```sh
+copy server\.env.example server\.env
+copy frontend\.env.example frontend\.env
+```
+
+- `server/.env` contains backend secrets and must not be committed.
+- `frontend/.env` contains public browser configuration only; never add secret keys.
+- The current deployed backend and frontend URLs remain the application defaults until the frontend configuration is wired into a hosting/build setup.
+
 
 ## License
 

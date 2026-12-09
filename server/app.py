@@ -36,7 +36,7 @@ app = FastAPI()
 server_uri = os.getenv("SERVER_URI")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://n8nsync.aneeshahuja.tech","https://n8nsync.vercel.app", server_uri], 
+    allow_origins=["https://n8nsync.vercel.app", server_uri], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
