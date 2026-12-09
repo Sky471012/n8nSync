@@ -2,6 +2,7 @@ n8n_api_key.txt
 *.env
 !*.env.example
 .env
+frontend/assets/js/runtime-config.js
 __pycache__/
 *.log
 env.txt

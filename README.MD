@@ -52,7 +52,9 @@ copy frontend\.env.example frontend\.env
 
 - `server/.env` contains backend secrets and must not be committed.
 - `frontend/.env` contains public browser configuration only; never add secret keys.
-- The current deployed backend and frontend URLs remain the application defaults until the frontend configuration is wired into a hosting/build setup.
+- The frontend is static HTML/JavaScript. Run `node frontend/build-config.js` from the repository root before serving it locally. Set Vercel's Root Directory to `frontend`; its `vercel.json` runs this build step for deployments.
+- In Render, set `SERVER_URI=https://n8nsync-server.onrender.com`, `FRONTEND_URI=https://n8nsync-frontend.vercel.app`, and `REDIRECT_URI=https://n8nsync-server.onrender.com/auth/callback`.
+- In Vercel, set `N8NSYNC_API_BASE_URL=https://n8nsync-server.onrender.com`, `N8NSYNC_FRONTEND_BASE_URL=https://n8nsync-frontend.vercel.app`, and `TURNSTILE_SITE_KEY` as environment variables. These are public frontend settings; do not put backend secrets in Vercel's client-side config.
 
 
 ## License

@@ -1,13 +1,13 @@
 async function checkexistingAuth() {
     try{
-        const response = await fetch("https://n8nsync-server.onrender.com/auth/validate",{
+        const response = await fetch(window.N8NSYNC_CONFIG.apiUrl('/auth/validate'),{
             method:"GET",
             credentials:"include" //include cookies
         })
         if(response.ok){
             const data = await response.json();
             if(data.valid){
-                window.location.href = '/chat.html'
+                window.location.href = window.N8NSYNC_CONFIG.frontendUrl('/chat.html')
                 return;
             }
         }

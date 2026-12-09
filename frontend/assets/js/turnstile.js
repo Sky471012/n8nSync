@@ -2,7 +2,7 @@ window.onloadTurnstileCallback = function () {
     console.log('Turnstile callback loaded');
     
     turnstile.render('#turnstile-widget', {
-        sitekey: '0x4AAAAAABnxQRYqqyqYqnUZ', 
+        sitekey: window.N8NSYNC_CONFIG.turnstileSiteKey,
         theme: 'dark',
         size: 'normal',
         callback: function(token) {
@@ -61,7 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             
-            googleBtn.href = `https://n8nsync-server.onrender.com/login?captchaToken=${token}`;
+            const loginUrl = new URL(window.N8NSYNC_CONFIG.apiUrl('/login'));
+            loginUrl.searchParams.set('captchaToken', token);
+            googleBtn.href = loginUrl.toString();
         });
     }
 });

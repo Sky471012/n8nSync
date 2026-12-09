@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             showLoader('Loading recent chat...');
             
-            const response = await fetch('https://n8nsync-server.onrender.com/chat/recent', {
+            const response = await fetch(window.N8NSYNC_CONFIG.apiUrl('/chat/recent'), {
                 method: 'GET',
                 credentials: 'include'
             });
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             showLoader('Creating new chat...');
             
-            const response = await fetch('https://n8nsync-server.onrender.com/chat/new', {
+            const response = await fetch(window.N8NSYNC_CONFIG.apiUrl('/chat/new'), {
                 method: 'POST',
                 credentials: 'include'
             });
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     async function loadChatHistory() {
         try {
-            const response = await fetch('https://n8nsync-server.onrender.com/chat/list', {
+            const response = await fetch(window.N8NSYNC_CONFIG.apiUrl('/chat/list'), {
                 method: 'GET',
                 credentials: 'include'
             });
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     async function loadChatMessages(chatId) {
         try {
-            const response = await fetch(`https://n8nsync-server.onrender.com/chat/${chatId}/messages`, {
+            const response = await fetch(window.N8NSYNC_CONFIG.apiUrl(`/chat/${chatId}/messages`), {
                 method: 'GET',
                 credentials: 'include'
             });
@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const newTitle = prompt('Enter new chat title:', chat.title);
         if (newTitle && newTitle.trim() !== chat.title) {
             try {
-                const response = await fetch(`https://n8nsync-server.onrender.com/chat/${chatId}/title`, {
+                const response = await fetch(window.N8NSYNC_CONFIG.apiUrl(`/chat/${chatId}/title`), {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'
@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!chat) return;
         
         try {
-            const response = await fetch(`https://n8nsync-server.onrender.com/chat/${chatId}`, {
+            const response = await fetch(window.N8NSYNC_CONFIG.apiUrl(`/chat/${chatId}`), {
                 method: 'DELETE',
                 credentials: 'include'
             });
@@ -566,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         agentMessageDiv.appendChild(streamingLoader);
 
         try {
-            const response = await fetch('https://n8nsync-server.onrender.com/agent/stream', {
+            const response = await fetch(window.N8NSYNC_CONFIG.apiUrl('/agent/stream'), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

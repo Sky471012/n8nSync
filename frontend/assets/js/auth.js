@@ -1,6 +1,6 @@
 async function validateAuth() {
     try{
-        const response = await fetch("https://n8nsync-server.onrender.com/auth/validate/",{
+        const response = await fetch(window.N8NSYNC_CONFIG.apiUrl('/auth/validate/'),{
             method:"GET",
             credentials:"include" //include cookies
         })
@@ -13,19 +13,19 @@ async function validateAuth() {
                 return true;
             }
         }
-        window.location.href = '/login.html';
+        window.location.href = window.N8NSYNC_CONFIG.frontendUrl('/login.html');
         return false;
     }
     catch (error){
         console.error('Auth validation error: ',error);
-        window.location.href = '/login.html';
+        window.location.href = window.N8NSYNC_CONFIG.frontendUrl('/login.html');
         return false;
     }
 }
 
 async function logout() {
     try{
-        await fetch('https://n8nsync-server.onrender.com/auth/logout',{
+        await fetch(window.N8NSYNC_CONFIG.apiUrl('/auth/logout'),{
             method:'POST',
             credentials:'include',
             body:JSON.stringify({
@@ -41,7 +41,7 @@ async function logout() {
     localStorage.removeItem('geminiApiKey');
     localStorage.removeItem('n8nUri');
 
-    window.location.href = '/login.html';
+    window.location.href = window.N8NSYNC_CONFIG.frontendUrl('/login.html');
 }
 
 async function clearCredentials() {
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
             
             if (n8nApiKey && geminiApiKey) {
                 
-                const n8nValidationResponse = await fetch("https://n8nsync-server.onrender.com/validate-n8n-api-key", {
+                const n8nValidationResponse = await fetch(window.N8NSYNC_CONFIG.apiUrl('/validate-n8n-api-key'), {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
                         }
                     }
                 }
-                const geminiValidationResponse = await fetch("https://n8nsync-server.onrender.com/validate-gemini-api-key", {
+                const geminiValidationResponse = await fetch(window.N8NSYNC_CONFIG.apiUrl('/validate-gemini-api-key'), {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

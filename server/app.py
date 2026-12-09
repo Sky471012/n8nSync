@@ -33,10 +33,11 @@ from db.chat_and_message_db import (
 import uvicorn
 load_dotenv()
 app = FastAPI()
-server_uri = os.getenv("SERVER_URI")
+SERVER_URI = os.getenv("SERVER_URI", "http://localhost:8000").rstrip("/")
+FRONTEND_URI = os.getenv("FRONTEND_URI", "http://localhost:3000").rstrip("/")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://n8nsync.vercel.app", server_uri], 
+    allow_origins=[FRONTEND_URI],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -46,7 +47,7 @@ TURNSTILE_SITE_KEY = os.getenv("TURNSTILE_SITE_KEY")
 TURNSTILE_SITE_SECRET = os.getenv("TURNSTILE_SITE_SECRET")
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
-REDIRECT_URI = os.getenv("REDIRECT_URI")
+REDIRECT_URI = os.getenv("REDIRECT_URI", f"{SERVER_URI}/auth/callback")
 
 SCOPES = "openid email profile"
 
@@ -144,10 +145,10 @@ async def auth_callback(request:Request):
     name = userinfo.get('name')
 
     if not name or not email:
-        return RedirectResponse("https://n8nsync.vercel.app/login.html")
+        return RedirectResponse(f"{FRONTEND_URI}/login.html")
     
     if not email:
-        return RedirectResponse("https://n8nsync.vercel.app/login.html")
+        return RedirectResponse(f"{FRONTEND_URI}/login.html")
     
     user_data = {
         "name":userinfo.get('name'),
@@ -156,7 +157,7 @@ async def auth_callback(request:Request):
     response = await create_or_update_user(user_data)
 
     jwt_token = create_jwt_token(user_data)
-    response = RedirectResponse(f"https://n8nsync.vercel.app/chat.html")
+    response = RedirectResponse(f"{FRONTEND_URI}/chat.html")
     response.set_cookie(
         key="auth_token",
         value=jwt_token,
