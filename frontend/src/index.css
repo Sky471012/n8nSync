@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+/*
+ * Global design tokens — monochromatic dark system.
+ * Use ONLY these colors across all pages. No gradients, no arbitrary opacity,
+ * no decorative color variations.
+ */
+@theme {
+  --color-canvas: #09090b; /* main canvas background */
+  --color-surface: #111113; /* sidebar & secondary surface */
+  --color-card: #18181b; /* card & input background */
+  --color-hairline: #27272a; /* hairline borders */
+  --color-ink: #fafafa; /* primary text */
+  --color-muted: #a1a1aa; /* secondary / muted text */
+  --color-cta: #fafafa; /* primary CTA background */
+  --color-cta-fg: #09090b; /* primary CTA text */
+  --color-danger: #dc2626; /* destructive / error */
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  /* Subtle scrollbars using palette colors only */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-hairline);
+    border-radius: 4px;
+  }
+
+  /* Inline code inside rendered assistant markdown */
+  .inline-code {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-hairline);
+    border-radius: 4px;
+    padding: 0.125rem 0.375rem;
+    font-size: 0.8125em;
+    color: var(--color-ink);
+  }
+}
