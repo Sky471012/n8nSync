@@ -15,7 +15,7 @@ key_manager = APIKeyManager()
 
 llm = ChatGoogleGenerativeAI(
             api_key=key_manager.get_next_key(),
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             temperature=0.4,
             #convert_system_message_to_human=True
         )

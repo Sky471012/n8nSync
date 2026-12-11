@@ -61,7 +61,7 @@ async def create_agent_executor(gemini_api_key,tools):
 
     llm = ChatGoogleGenerativeAI(
         api_key=gemini_api_key,
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         temperature=0.3
     )
     agent = create_react_agent(
