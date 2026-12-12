@@ -1,4 +1,5 @@
 import { KeyRound, LogOut, Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Button from '../ui/Button';
 import { useAuth } from '../../hooks/useAuth';
 import { useChat } from '../../hooks/useChat';
@@ -8,16 +9,16 @@ function HistoryRow({ chat, active, onSelect, onRename, onDelete }) {
   return (
     <div
       className={cn(
-        'flex items-center gap-1 rounded-md border px-1 transition-colors',
-        active ? 'border-hairline bg-card' : 'border-transparent hover:bg-card'
+        'flex items-center gap-1 rounded-md border-l-[3px] px-1 transition-colors',
+        active ? 'border-accent bg-tint' : 'border-transparent hover:bg-card'
       )}
     >
       <button
         type="button"
         onClick={() => onSelect(chat.id)}
         className={cn(
-          'min-w-0 flex-1 truncate rounded-md px-2 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted',
-          active ? 'text-ink' : 'text-muted hover:text-ink'
+          'min-w-0 flex-1 truncate rounded-md px-2 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+          active ? 'text-accent' : 'text-muted hover:text-ink'
         )}
         title={chat.title}
       >
@@ -35,7 +36,7 @@ function HistoryRow({ chat, active, onSelect, onRename, onDelete }) {
           type="button"
           onClick={() => onRename(chat)}
           aria-label={`Rename ${chat.title}`}
-          className="rounded-md p-1.5 text-muted transition-colors hover:bg-hairline hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+          className="rounded-md p-1.5 text-muted transition-colors hover:bg-hairline hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <Pencil className="h-3.5 w-3.5" />
         </button>
@@ -43,7 +44,7 @@ function HistoryRow({ chat, active, onSelect, onRename, onDelete }) {
           type="button"
           onClick={() => onDelete(chat.id)}
           aria-label={`Delete ${chat.title}`}
-          className="rounded-md p-1.5 text-muted transition-colors hover:bg-hairline hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+          className="rounded-md p-1.5 text-muted transition-colors hover:bg-hairline hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -77,10 +78,10 @@ export default function ChatSidebar({ open, onClose, onRenameRequest }) {
       aria-label="Chat sidebar"
     >
       <div className="flex h-14 items-center justify-between border-b border-hairline px-4">
-        <div className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2" aria-label="n8nSync home">
           <img src="/favicon.png" alt="" className="h-5 w-5" />
           <span className="text-sm font-semibold tracking-tight text-ink">n8nSync</span>
-        </div>
+        </Link>
         <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close sidebar" className="lg:hidden">
           <X className="h-4 w-4" />
         </Button>
@@ -100,7 +101,7 @@ export default function ChatSidebar({ open, onClose, onRenameRequest }) {
             type="button"
             onClick={() => refreshHistory()}
             aria-label="Refresh chat history"
-            className="rounded-md p-1 text-muted transition-colors hover:bg-card hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+            className="rounded-md p-1 text-muted transition-colors hover:bg-card hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <RefreshCw className="h-3.5 w-3.5" />
           </button>
@@ -145,7 +146,7 @@ export default function ChatSidebar({ open, onClose, onRenameRequest }) {
         <button
           type="button"
           onClick={() => clearCredentials()}
-          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-card hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-card hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <KeyRound className="h-4 w-4" />
           Clear Credentials
@@ -153,7 +154,7 @@ export default function ChatSidebar({ open, onClose, onRenameRequest }) {
         <button
           type="button"
           onClick={() => logout()}
-          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-card hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-card hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <LogOut className="h-4 w-4" />
           Logout

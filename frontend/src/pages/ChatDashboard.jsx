@@ -128,11 +128,13 @@ export default function ChatDashboard() {
                   >
                     <div className={cn('min-w-0', message.role === 'user' ? 'max-w-[85%]' : 'w-full')}>
                       {message.role === 'user' ? (
-                        <div className="whitespace-pre-wrap rounded-lg border border-hairline bg-card px-4 py-3 text-sm leading-relaxed">
+                        <div className="whitespace-pre-wrap rounded-[16px_16px_4px_16px] bg-cta px-4 py-3 text-sm font-medium leading-relaxed text-cta-fg">
                           {message.content}
                         </div>
                       ) : (
-                        <MessageContent message={message} />
+                        <div className="rounded-[16px_16px_16px_4px] bg-ai px-4 py-3">
+                          <MessageContent message={message} />
+                        </div>
                       )}
                       {time && (
                         <div
@@ -173,7 +175,7 @@ export default function ChatDashboard() {
               onCompositionEnd={() => setComposing(false)}
               placeholder="Type your message..."
               aria-label="Message"
-              className="max-h-40 min-h-10 flex-1 resize-none rounded-lg border border-hairline bg-card px-3 py-2.5 text-sm leading-relaxed text-ink placeholder:text-muted transition-colors focus:border-muted focus:outline-none"
+              className="max-h-40 min-h-10 flex-1 resize-none rounded-lg border border-hairline bg-canvas px-3 py-2.5 text-sm leading-relaxed text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-tint-ring"
             />
             <Button
               type="submit"

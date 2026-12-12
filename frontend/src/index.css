@@ -1,20 +1,39 @@
 @import 'tailwindcss';
 
 /*
- * Global design tokens — monochromatic dark system.
- * Use ONLY these colors across all pages. No gradients, no arbitrary opacity,
- * no decorative color variations.
+ * Global design tokens — updated palette (dark violet + yellow accent).
+ * Use ONLY these colors across all pages.
  */
 @theme {
-  --color-canvas: #09090b; /* main canvas background */
-  --color-surface: #111113; /* sidebar & secondary surface */
-  --color-card: #18181b; /* card & input background */
-  --color-hairline: #27272a; /* hairline borders */
-  --color-ink: #fafafa; /* primary text */
-  --color-muted: #a1a1aa; /* secondary / muted text */
-  --color-cta: #fafafa; /* primary CTA background */
-  --color-cta-fg: #09090b; /* primary CTA text */
-  --color-danger: #dc2626; /* destructive / error */
+  /* Backgrounds & Surfaces */
+  --color-canvas: #0d0b14; /* page background */
+  --color-surface: #161321; /* sidebar & secondary surface */
+  --color-card: #211c33; /* cards, bubbles support, hover surface */
+  --color-hairline: #2b2542; /* subtle borders */
+
+  /* Typography */
+  --color-ink: #f4f3f8; /* primary text */
+  --color-muted: #9e98b3; /* secondary text */
+
+  /* Accent / primary CTA (yellow) */
+  --color-cta: #ffeb3b; /* primary button background */
+  --color-cta-fg: #12101a; /* primary button text */
+  --color-accent: #ffeb3b; /* highlight / active */
+  --color-accent-hover: #fdd835; /* primary hover */
+  --color-accent-soft: #9575cd; /* purple soft accent */
+
+  /* Accent tints (from palette rgba values) */
+  --color-tint: rgba(255, 235, 59, 0.12); /* active sidebar item */
+  --color-tint-strong: rgba(255, 235, 59, 0.15); /* badges */
+  --color-tint-border: rgba(255, 235, 59, 0.3); /* badge border */
+  --color-tint-ring: rgba(255, 235, 59, 0.2); /* focus ring */
+
+  /* Chat bubbles */
+  --color-ai: #673ab7; /* assistant bubble */
+  --color-ai-fg: #ffffff; /* assistant bubble text */
+
+  /* Semantic */
+  --color-danger: #dc2626; /* errors */
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -40,8 +59,8 @@
   }
 
   ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-canvas);
+    background-color: var(--color-accent);
+    color: var(--color-cta-fg);
   }
 
   button,
@@ -73,7 +92,7 @@
 
   /* Inline code inside rendered assistant markdown */
   .inline-code {
-    background-color: var(--color-card);
+    background-color: var(--color-canvas);
     border: 1px solid var(--color-hairline);
     border-radius: 4px;
     padding: 0.125rem 0.375rem;

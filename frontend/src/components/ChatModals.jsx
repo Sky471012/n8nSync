@@ -22,7 +22,7 @@ function PasswordInput({ label, value, onChange, placeholder }) {
         type="button"
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? `Hide ${label}` : `Show ${label}`}
-        className="absolute right-2 top-[34px] rounded-md p-1.5 text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+        className="absolute right-2 top-[34px] rounded-md p-1.5 text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         tabIndex={-1}
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

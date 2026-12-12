@@ -15,7 +15,7 @@ export default function Input({ label, error, id, className, ...props }) {
       <input
         id={inputId}
         className={cn(
-          'h-10 w-full rounded-lg border bg-card px-3 text-sm text-ink placeholder:text-muted transition-colors focus:outline-none focus:border-muted',
+          'h-10 w-full rounded-lg border bg-canvas px-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-tint-ring',
           error ? 'border-danger' : 'border-hairline',
           className
         )}

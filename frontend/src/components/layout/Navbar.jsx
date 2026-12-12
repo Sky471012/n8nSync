@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import Button from '../ui/Button';
+import { useAuth } from '../../hooks/useAuth';
 
 export default function Navbar() {
+  const { status } = useAuth();
+  const loggedIn = status === 'authenticated';
+
   return (
     <header className="sticky top-0 z-20 border-b border-hairline bg-canvas">
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
@@ -10,12 +14,20 @@ export default function Navbar() {
           <span className="text-sm font-semibold tracking-tight text-ink">n8nSync</span>
         </Link>
         <nav className="flex items-center gap-2">
-          <Button as={Link} to="/login" variant="ghost" size="sm">
-            Log in
-          </Button>
-          <Button as={Link} to="/signup" variant="primary" size="sm">
-            Get Started
-          </Button>
+          {loggedIn ? (
+            <Button as={Link} to="/dashboard" variant="primary" size="sm">
+              Dashboard
+            </Button>
+          ) : (
+            <>
+              <Button as={Link} to="/login" variant="ghost" size="sm">
+                Log in
+              </Button>
+              <Button as={Link} to="/signup" variant="primary" size="sm">
+                Get Started
+              </Button>
+            </>
+          )}
         </nav>
       </div>
     </header>
