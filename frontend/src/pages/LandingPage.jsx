@@ -162,27 +162,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Chat Preview / Video */}
-      <section className="py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Experience Natural Workflow Management
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Interact with your n8n workflows like never before - through intelligent conversation
-          </p>
-          <div className="mx-auto mt-8 aspect-video w-full max-w-3xl overflow-hidden rounded-xl border border-hairline bg-surface">
-            <iframe
-              src="https://www.youtube.com/embed/xCQmBvU8PRU?mute=1&controls=1&rel=0"
-              title="n8nSync demo video"
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Security & Privacy */}
       <section className="border-t border-hairline bg-surface py-16">
         <div className="mx-auto max-w-4xl px-4">
